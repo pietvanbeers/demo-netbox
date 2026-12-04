@@ -1,0 +1,26 @@
+# Demo-laag bovenop upstream docker-compose.yml (geladen via COMPOSE_FILE in .env).
+# - Alleen op localhost (+ OrbStack: https://netbox.netbox-docker.orb.local)
+# - Geen census-telemetrie
+# - Secrets uit .env (gegenereerd door ./setup.sh) i.p.v. de publieke voorbeeldwaarden in env/*.env
+x-netbox-env: &netbox-env
+  CENSUS_REPORTING_ENABLED: "false"
+  SECRET_KEY: ${NETBOX_SECRET_KEY:?draai ./setup.sh}
+  DB_PASSWORD: ${NETBOX_DB_PASSWORD:?draai ./setup.sh}
+  REDIS_PASSWORD: ${NETBOX_REDIS_PASSWORD:?draai ./setup.sh}
+  REDIS_CACHE_PASSWORD: ${NETBOX_REDIS_CACHE_PASSWORD:?draai ./setup.sh}
+services:
+  netbox:
+    ports:
+      - "127.0.0.1:8000:8080"
+    environment: *netbox-env
+  netbox-worker:
+    environment: *netbox-env
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: ${NETBOX_DB_PASSWORD:?draai ./setup.sh}
+  redis:
+    environment:
+      REDIS_PASSWORD: ${NETBOX_REDIS_PASSWORD:?draai ./setup.sh}
+  redis-cache:
+    environment:
+      REDIS_PASSWORD: ${NETBOX_REDIS_CACHE_PASSWORD:?draai ./setup.sh}

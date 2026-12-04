@@ -12,3 +12,6 @@ configuration/ldap/*
 !configuration/logging.py
 !configuration/plugins.py
 super-linter.log
+
+# demo: lokale secrets
+.env
